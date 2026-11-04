@@ -320,6 +320,7 @@ abstract class EditPage
         $data = $_POST;
         $request = new Request($data);
         $id = $request->input('id');
+        $isUpdate = !empty($id);
 
         // Load the current object for meta box saving
         $this->currentObject = $this->getCurrentObject($id);
@@ -331,11 +332,18 @@ abstract class EditPage
             if ($result === false) {
                 throw new \Exception(__('Failed to save the object.', 'fmr'));
             }
+
+            // A new record has no id in the request. Handlers may return the saved id
+            // so relation meta boxes can attach child rows to it.
+            if (is_numeric($result)) {
+                $id = (int) $result;
+                $this->currentObject = $this->getCurrentObject($id);
+            }
             
             // Fire action hook for meta boxes to listen to (similar to save_post)
             do_action("save_{$this->pageSlug}", $this->currentObject, $data, $id);
 
-            $message = $id 
+            $message = $isUpdate
                 ? $this->getUpdateSuccessMessage()
                 : $this->getCreateSuccessMessage();
 
@@ -350,7 +358,7 @@ abstract class EditPage
             ));
             exit;
 
-        } catch (\Exception $e) {
+        } catch (\Throwable $e) {
             wp_redirect(add_query_arg(
                 [
                     'page' => $this->pageSlug, 

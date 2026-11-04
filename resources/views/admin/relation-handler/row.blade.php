@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div x-show="isExpanded(relation.id)" class="relation-row-form" style="display: none;">
+    <fieldset x-show="isExpanded(relation.id)" :disabled="!isExpanded(relation.id)" class="relation-row-form">
         @include('admin.relation-handler.form', ['fields' => $config['fields'], 'prefix' => 'relation', 'model' => 'relation', 'relationId' => 'relation.id'])
-    </div>
+    </fieldset>
 </div>

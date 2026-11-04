@@ -98,7 +98,7 @@ class Edit extends EditPage
      *
      * @param Request $request
      * @param int $id
-     * @return bool
+     * @return int
      */
     protected function handleSave(Request $request, $id = null)
     {
@@ -110,12 +110,12 @@ class Edit extends EditPage
 
         try {
             if ($id) {
-                $this->controller->update($request, $id);
+                $decisionAuthority = $this->controller->update($request, $id);
             } else {
-                $this->controller->store($request);
+                $decisionAuthority = $this->controller->store($request);
             }
-            
-            return true;
+
+            return $decisionAuthority->id;
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage());
         }
