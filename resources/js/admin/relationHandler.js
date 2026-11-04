@@ -26,6 +26,8 @@ export function relationHandler(config, existingData = []) {
         showNewForm: false,
         /** @type {boolean} Loading state indicator */
         loading: false,
+        /** @type {boolean} Whether the new relation form failed validation */
+        validationError: false,
         
         /**
          * Initializes the relation handler
@@ -33,6 +35,13 @@ export function relationHandler(config, existingData = []) {
          */
         init() {
             this.loading = true;
+
+            const form = this.$el.closest('form');
+            if (form) {
+                form.addEventListener('submit', (event) => {
+                    this.commitPendingRelation(event);
+                });
+            }
             
             // Use setTimeout to ensure the loading state is visible before processing
             setTimeout(() => {
@@ -40,8 +49,38 @@ export function relationHandler(config, existingData = []) {
                 this.initializeNewRelation();
                 this.groupRelations();
                 this.setupDateValidation();
+                this.markAsChanged();
                 this.loading = false;
             }, 100);
+        },
+
+        /**
+         * Includes a filled-in but not yet added relation in the save payload.
+         * The main publish button otherwise ignores the open form.
+         *
+         * @param {SubmitEvent} event
+         * @returns {void}
+         */
+        commitPendingRelation(event) {
+            const hasValue = this.config.fields.some((field) => {
+                const value = this.newRelation?.[field.key];
+
+                return value !== '' && value !== null && value !== undefined && value !== false;
+            });
+
+            if (!hasValue) {
+                this.markAsChanged();
+                return;
+            }
+
+            if (!this.validateNewRelation()) {
+                event.preventDefault();
+                this.showNewForm = true;
+                this.showValidationError();
+                return;
+            }
+
+            this.addRelation();
         },
         
         /**
@@ -203,7 +242,7 @@ export function relationHandler(config, existingData = []) {
          * Placeholder for future implementation
          */
         showValidationError() {
-            // Show validation error message
+            this.validationError = true;
         },
         
         /**
@@ -260,6 +299,8 @@ export function relationHandler(config, existingData = []) {
          * @param {string} fieldKey - The key of the field to clear validation for
          */
         clearFieldValidation(fieldKey) {
+            this.validationError = false;
+
             // Clear validation for a specific field when user starts typing
             const fieldElement = document.querySelector(`[data-field-key="${fieldKey}"]`);
             if (fieldElement) {

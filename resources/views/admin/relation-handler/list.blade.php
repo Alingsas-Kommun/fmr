@@ -12,13 +12,17 @@
             </button>
         </p>
 
-        <div x-show="showNewForm" class="relation-handler-new-form" style="display: none;">
+        <fieldset x-show="showNewForm" :disabled="!showNewForm" class="relation-handler-new-form">
             @include('admin.relation-handler.form', ['fields' => $config['fields'], 'prefix' => 'new', 'model' => 'newRelation'])
             
             <button type="button" @click="addRelation()" class="button button-primary" style="margin-top: 1rem;">
                 {{ sprintf(__('Add %s', 'fmr'), $config['entity']) }}
             </button>
-        </div>
+
+            <p x-show="validationError" x-cloak class="notice notice-error" style="margin-top: 1rem;">
+                {{ __('Fill in all required fields before saving.', 'fmr') }}
+            </p>
+        </fieldset>
 
         <div class="relation-handler-lists">
             <div x-show="groupedRelations.ongoing.length > 0">

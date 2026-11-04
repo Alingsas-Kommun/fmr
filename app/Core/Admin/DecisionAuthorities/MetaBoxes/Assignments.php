@@ -121,10 +121,19 @@ class Assignments extends RelationHandler
             return;
         }
 
+        if (!$decision_authority_id) {
+            return;
+        }
+
         $controller = app(AssignmentController::class);
         
         $existing_assignments = $this->loadExistingData($decision_authority_id);
-        $existing_ids = array_column($existing_assignments->toArray(), 'id');
+
+        if (is_object($existing_assignments) && method_exists($existing_assignments, 'toArray')) {
+            $existing_assignments = $existing_assignments->toArray();
+        }
+
+        $existing_ids = array_column($existing_assignments, 'id');
         
         foreach ($data as $assignment_data) {
             $assignment_data['decision_authority_id'] = $decision_authority_id;
