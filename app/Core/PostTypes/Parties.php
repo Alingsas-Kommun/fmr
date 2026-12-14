@@ -36,7 +36,7 @@ class Parties
      *
      * @var string
      */
-    public static $icon = 'dashicons-groups';
+    public static $icon = 'core-admin/people';
 
     /**
      * The supports of the post type
@@ -211,10 +211,13 @@ class Parties
                     echo Blade::render(
                         '<a href="{!! $link !!}">
                             <div class="party-image-fallback">
-                                <span class="dashicons dashicons-groups"></span>
+                                {!! $icon !!}
                             </div>
                         </a>',
-                        ['link' => $link]
+                        [
+                            'link' => $link,
+                            'icon' => wp_get_icon('core-admin/people', ['size' => 24]),
+                        ]
                     );
                 }
 
@@ -255,7 +258,7 @@ class Parties
     {
         echo '<style type="text/css">';
         echo 'td.party-image, td.party-image img, th#party-image { max-width: 50px !important; width: 50px !important; height: auto !important; }';
-        echo '.party-image-fallback { width: 50px; height: 50px; border-radius: 50rem; background-color: #e5e5e5; display: flex; align-items: center; justify-content: center; color: white; } .party-image-fallback .dashicons { font-size: 24px; width: 24px; height: 24px; color: var(--wp-admin-color-primary, #0073aa); }';
+        echo '.party-image-fallback { width: 50px; height: 50px; border-radius: 50rem; background-color: #e5e5e5; display: flex; align-items: center; justify-content: center; } .party-image-fallback svg { width: 24px; height: 24px; color: var(--wp-admin-color-primary, #0073aa); }';
         echo '</style>';
     }
 

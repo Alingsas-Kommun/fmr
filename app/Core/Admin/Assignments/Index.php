@@ -72,7 +72,7 @@ class Index extends \WP_List_Table
             'edit_posts',
             'assignments',
             [self::$instance, 'render_page'],
-            'dashicons-portfolio',
+            'core-admin/file',
             40
         );
 
