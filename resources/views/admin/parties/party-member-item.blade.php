@@ -7,7 +7,7 @@
                 {!! $thumbnail !!}
             @else
                 <div class="party-member-avatar-placeholder">
-                    <span class='dashicons dashicons-businessperson'></span>
+                    <span>{!! wp_get_icon('core-admin/people', ['size' => 20]) !!}</span>
                 </div>
             @endif
         </div>

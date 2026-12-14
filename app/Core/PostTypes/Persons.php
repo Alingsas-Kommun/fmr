@@ -36,7 +36,7 @@ class Persons
      *
      * @var string
      */
-    public static $icon = 'dashicons-businessperson';
+    public static $icon = 'core-admin/people';
 
     /**
      * The supports of the post type
@@ -225,10 +225,13 @@ class Persons
                     echo Blade::render(
                         '<a href="{!! $link !!}">
                             <div class="person-image-fallback">
-                                <span class="dashicons dashicons-businessperson"></span>
+                                {!! $icon !!}
                             </div>
                         </a>',
-                        ['link' => $link]
+                        [
+                            'link' => $link,
+                            'icon' => wp_get_icon('core-admin/people', ['size' => 24]),
+                        ]
                     );
                 }
 
@@ -275,7 +278,7 @@ class Persons
         echo '<style type="text/css">';
         echo 'td.person-image, th#person-image {width: 50px;}';
         echo 'td.person-image img { max-width: 50px !important; width: 50px !important; height: auto !important; } td.person-image img { border-radius: 50rem !important; aspect-ratio: 1/1 !important; object-fit: cover !important; }';
-        echo '.person-image-fallback { width: 50px; height: 50px; border-radius: 50rem; background-color: #e5e5e5; display: flex; align-items: center; justify-content: center; color: white; } .person-image-fallback .dashicons { font-size: 24px; width: 24px; height: 24px; color: var(--wp-admin-color-primary, #0073aa); }';
+        echo '.person-image-fallback { width: 50px; height: 50px; border-radius: 50rem; background-color: #e5e5e5; display: flex; align-items: center; justify-content: center; } .person-image-fallback svg { width: 24px; height: 24px; color: var(--wp-admin-color-primary, #0073aa); }';
         echo '</style>';
     }
 

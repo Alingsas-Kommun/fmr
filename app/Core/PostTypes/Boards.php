@@ -33,7 +33,7 @@ class Boards
      *
      * @var string
      */
-    public static $icon = 'dashicons-building';
+    public static $icon = 'core-admin/institution';
 
     /**
      * The supports of the post type

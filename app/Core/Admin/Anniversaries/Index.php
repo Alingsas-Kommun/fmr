@@ -57,7 +57,7 @@ class Index
             'manage_options',
             'anniversaries',
             [self::$instance, 'render'],
-            'dashicons-calendar',
+            'core-admin/calendar',
             50
         );
     }

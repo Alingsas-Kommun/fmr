@@ -70,7 +70,7 @@ class Index extends \WP_List_Table
             'edit_posts',
             'decision_authorities',
             [self::$instance, 'render_page'],
-            'dashicons-list-view',
+            'core/block-meta',
             30
         );
 
